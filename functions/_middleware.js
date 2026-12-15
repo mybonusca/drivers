@@ -4,6 +4,7 @@ export async function onRequest({request}){
   if(u.pathname==="/sitemap.xml"||u.pathname==="/robots.txt"||u.pathname==="/llms.txt"){
     return Response.redirect("https://mybonus.ca"+u.pathname,301);
   }
+  if(u.pathname.endsWith("/toronto/")||u.pathname.endsWith("/toronto")){u.pathname=u.pathname.replace(/\/toronto\/?$/,"/toronto-gta/");}
   const parts=u.pathname.split("/").filter(Boolean);
   let dest;
   if(parts.length&&LANGS.has(parts[0])){
