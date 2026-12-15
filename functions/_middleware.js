@@ -14,6 +14,9 @@ export async function onRequest(context) {
     url.protocol = "https:"; url.hostname = "drivers.mybonus.ca"; url.port = "";
     return Response.redirect(url.toString(), 301);
   }
+  if (url.pathname === "/smart-canadian-family" || url.pathname.startsWith("/smart-canadian-family/")) {
+    return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Gone</title></head><body><h1>410 Gone</h1><p>This old copy was removed. See <a href="https://drivers.mybonus.ca/">drivers.mybonus.ca</a> or <a href="https://mybonus.ca/">mybonus.ca</a>.</p></body></html>', {status:410, headers:{"content-type":"text/html; charset=utf-8","x-robots-tag":"noindex, nofollow"}});
+  }
   const res = await context.next();
   const ct = res.headers.get("content-type") || "";
   if (res.status !== 200 || !ct.includes("text/html")) return res;
